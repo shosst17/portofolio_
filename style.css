@@ -1,0 +1,576 @@
+:root {
+  /* --- PALETTE JONIN (DEFAULT / LIGHT MODE) --- */
+  --bg-color: #f0f2e8; /* Kertas Scroll */
+  --bg-secondary: #e3e6d8;
+  --text-primary: #1e2045; /* Genma Navy */
+  --text-secondary: #4b6945; /* Konoha Green */
+  --accent: #e85d04; /* Will of Fire Orange */
+  --border-tech: #4b6945;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --shadow: 0 10px 30px rgba(75, 105, 69, 0.15);
+  --glitch-color: #1e2045;
+  --nav-bg: rgba(75, 105, 69, 0.95);
+}
+
+[data-theme='dark'] {
+  /* --- PALETTE ANBU (DARK MODE) --- */
+  --bg-color: #0f111a; /* Stealth Black */
+  --bg-secondary: #161925;
+  --text-primary: #e0e0e0;
+  --text-secondary: #00ff9d; /* Cyber Green */
+  --accent: #ff0055; /* Alert Red */
+  --border-tech: #00ff9d;
+  --card-bg: rgba(22, 25, 37, 0.8);
+  --shadow: 0 10px 30px rgba(0, 255, 157, 0.1);
+  --glitch-color: #00ff9d;
+  --nav-bg: rgba(15, 17, 26, 0.95);
+}
+
+/* BASE */
+body {
+  font-family: 'Rubik', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+  cursor: crosshair; /* KURSOR SENBON/TARGET */
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+  font-family: 'Chakra Petch', sans-serif;
+  text-transform: uppercase;
+}
+
+#leaf-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* PRELOADER */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.5s ease;
+}
+.spinner-shuriken {
+  width: 50px;
+  height: 50px;
+  background-color: var(--text-secondary);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* NAVBAR TACTICAL */
+.navbar-shinobi {
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--border-tech);
+  padding: 15px 0;
+  transition: all 0.3s;
+}
+.navbar-brand {
+  font-weight: 700;
+  color: #fff !important;
+  letter-spacing: 2px;
+}
+.symbol {
+  color: var(--accent);
+  margin-right: 5px;
+}
+.nav-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  position: relative;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #fff !important;
+  text-shadow: 0 0 10px var(--border-tech);
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: 0.3s;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* THEME SWITCH */
+.theme-switch-wrapper {
+  display: flex;
+  align-items: center;
+}
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 30px;
+  margin-bottom: 0;
+}
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+}
+.slider:before {
+  position: absolute;
+  content: '';
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+input:checked + .slider {
+  background-color: var(--text-secondary);
+}
+input:checked + .slider:before {
+  transform: translateX(30px);
+}
+.sun {
+  color: #f39c12;
+  font-size: 14px;
+}
+.moon {
+  color: #f1c40f;
+  font-size: 14px;
+}
+
+/* HERO SECTION */
+.hero-section {
+  min-height: 100vh;
+  padding-top: 80px;
+  overflow: hidden;
+}
+.avatar-container {
+  position: relative;
+  display: inline-block;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-img {
+  width: 300px;
+  height: auto;
+  border-radius: 50%;
+  border: 4px solid var(--border-tech);
+  background: var(--bg-secondary);
+  position: relative;
+  z-index: 2;
+}
+.chakra-ring,
+.chakra-ring-2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px dashed var(--border-tech);
+  opacity: 0.4;
+}
+.chakra-ring {
+  width: 340px;
+  height: 340px;
+  animation: rotate 20s linear infinite;
+}
+.chakra-ring-2 {
+  width: 380px;
+  height: 380px;
+  animation: rotate-rev 15s linear infinite;
+}
+@keyframes rotate {
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@keyframes rotate-rev {
+  100% {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.status-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+  z-index: 3;
+  background: var(--bg-color);
+  border: 1px solid var(--border-tech);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-family: 'Orbitron';
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.blink-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.code-line {
+  font-family: 'Space Mono', monospace;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.glitch-text {
+  font-family: 'Orbitron';
+  color: var(--text-primary);
+  position: relative;
+}
+.text-konoha {
+  color: var(--text-secondary);
+  font-family: 'Space Mono';
+}
+.cursor {
+  animation: blink 1s infinite;
+  color: var(--accent);
+}
+
+/* BUTTONS */
+.btn-primary-shinobi {
+  background: var(--text-secondary);
+  color: var(--bg-color);
+  padding: 12px 30px;
+  border: none;
+  font-weight: 700;
+  font-family: 'Chakra Petch';
+  clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+  transition: 0.3s;
+}
+.btn-primary-shinobi:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.btn-outline-shinobi {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--text-primary);
+  padding: 10px 28px;
+  font-weight: 700;
+  font-family: 'Chakra Petch';
+  clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+  transition: 0.3s;
+}
+.btn-outline-shinobi:hover {
+  background: var(--text-primary);
+  color: var(--bg-color);
+}
+
+/* CARDS (MISSIONS) */
+.section-bg {
+  background: var(--bg-secondary);
+}
+.separator-kunai {
+  width: 100px;
+  height: 3px;
+  background: var(--border-tech);
+  margin: 0 auto;
+  position: relative;
+}
+.separator-kunai::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+}
+.rank-badge {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  padding: 2px 10px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+}
+
+.mission-card {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-left: 5px solid var(--border-tech);
+  position: relative;
+  transition: 0.3s;
+  height: 100%;
+  box-shadow: var(--shadow);
+  border-radius: 0 10px 10px 0;
+}
+.mission-card:hover {
+  transform: translateY(-10px);
+  border-left-color: var(--accent);
+}
+.card-status {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: 'Orbitron';
+  font-weight: bold;
+  font-size: 1.5rem;
+  opacity: 0.2;
+}
+.card-icon {
+  font-size: 2rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+.tech-stack {
+  font-family: 'Space Mono';
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+.btn-text {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.btn-text:hover {
+  color: var(--accent);
+  margin-left: 5px;
+  transition: 0.3s;
+}
+
+/* BADGES (HEXAGONS) */
+.badge-hex {
+  text-align: center;
+  transition: 0.3s;
+  padding: 20px;
+  background: var(--card-bg);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.badge-hex:hover {
+  background: var(--text-secondary);
+  color: var(--bg-color);
+  transform: scale(1.1);
+}
+.badge-hex img {
+  width: 60px;
+  margin-bottom: 10px;
+}
+.badge-hex span {
+  display: block;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* INTEL (SCROLL) */
+/* --- KARTU SERTIFIKAT (GLASS HOLOGRAM STYLE) --- */
+.intel-card {
+  background: rgba(255, 255, 255, 0.03); /* Transparan banget */
+  backdrop-filter: blur(10px); /* Efek Blur di belakangnya (Kaca) */
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Garis tipis kaca */
+  border-radius: 12px; /* Lengkungan modern (sedikit saja) */
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Saat Dark Mode (Biar makin kaca) */
+[data-theme='dark'] .intel-card {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Hover Effect: Nyala Neon */
+.intel-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent); /* Border berubah jadi warna tema (Hijau) */
+  box-shadow: 0 0 20px rgba(75, 105, 69, 0.2); /* Glow halus */
+}
+[data-theme='dark'] .intel-card:hover {
+  box-shadow: 0 0 20px rgba(0, 255, 157, 0.2); /* Glow Neon di Dark Mode */
+}
+
+/* Gambar Sertifikat */
+.intel-img img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  /* Biar gambarnya agak redup dikit, pas dihover baru terang (Estetik) */
+  filter: brightness(0.9);
+  transition: 0.3s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.intel-card:hover .intel-img img {
+  filter: brightness(1.1); /* Terang pas dihover */
+}
+
+/* Teks Info */
+.intel-info {
+  padding: 15px;
+  text-align: left; /* Rata kiri biar lebih teknikal */
+}
+
+.intel-info h5 {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 5px;
+  color: var(--text-primary);
+  font-family: 'Space Mono', monospace; /* Font coding */
+  letter-spacing: -0.5px;
+}
+
+.intel-info small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--accent); /* Warna Hijau/Neon */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-tech);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* CONTACT */
+.summoning-circle {
+  background: radial-gradient(circle, var(--bg-secondary) 0%, transparent 70%);
+  padding: 50px;
+  border: 1px dashed var(--border-tech);
+  border-radius: 50%;
+}
+.input-group-shinobi {
+  position: relative;
+}
+.input-group-shinobi .form-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-tech);
+  color: var(--text-primary);
+  border-radius: 0;
+  padding: 15px;
+}
+.input-group-shinobi .corner {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+}
+
+/* FOOTER */
+.footer-shinobi {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  border-top: 5px solid var(--accent);
+}
+.social-links a {
+  color: var(--bg-color);
+  font-size: 1.5rem;
+  margin: 0 10px;
+  transition: 0.3s;
+  display: inline-block;
+}
+.social-links a:hover {
+  color: var(--accent);
+  transform: scale(1.2);
+}
+
+/* MODAL */
+.btn-close-custom {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  z-index: 10;
+  font-weight: bold;
+}
+.border-tech {
+  border: 2px solid var(--text-secondary);
+  box-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+}
+
+/* Agar gambar di modal pas satu layar (tidak perlu scroll) */
+#modalImg {
+  max-height: 85vh; /* Maksimal tinggi 85% layar */
+  width: auto; /* Lebar menyesuaikan */
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}

@@ -1,0 +1,652 @@
+<!doctype html>
+<html
+  lang="en"
+  data-theme="light"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>Sony Septian | FULLSTACK DEVELOPER</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link
+      href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@700&family=Rubik:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+
+  <body>
+    <div id="preloader">
+      <div class="spinner-shuriken"></div>
+      <div class="loading-text">LOADING...</div>
+    </div>
+
+    <canvas id="leaf-canvas"></canvas>
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-shinobi">
+      <div class="container">
+        <a
+          class="navbar-brand"
+          href="#"
+        >
+          <span class="symbol">葉</span> SONY.SEPTIAN
+        </a>
+
+        <div class="d-flex align-items-center order-lg-3 gap-3">
+          <div class="theme-switch-wrapper">
+            <label
+              class="theme-switch"
+              for="checkbox"
+            >
+              <input
+                type="checkbox"
+                id="checkbox"
+              />
+              <div class="slider round">
+                <i class="bi bi-sun-fill sun"></i>
+                <i class="bi bi-moon-stars-fill moon"></i>
+              </div>
+            </label>
+          </div>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="bi bi-list text-white"></span>
+          </button>
+        </div>
+
+        <div
+          class="collapse navbar-collapse"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#home"
+                >HOME</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#missions"
+                >PROJECTS</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#armory"
+                >BADGE</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#intel"
+                >CERTIFICATIONS</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section
+      id="home"
+      class="hero-section d-flex align-items-center"
+    >
+      <div class="container position-relative z-2">
+        <div class="row align-items-center flex-lg-row-reverse">
+          <div
+            class="col-lg-6 text-center mb-5 mb-lg-0"
+            data-aos="zoom-in"
+            data-aos-duration="1200"
+          >
+            <div class="avatar-container">
+              <div class="chakra-ring"></div>
+              <div class="chakra-ring-2"></div>
+              <img
+                src="img/sony.jpg"
+                alt="Sony Avatar"
+                class="hero-img"
+              />
+              <div class="status-badge"><span class="blink-dot"></span> ONLINE</div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 text-center text-lg-start">
+            <div class="code-line mb-2">System.out.println("Hello World");</div>
+
+            <h1
+              class="display-3 fw-bold glitch-text"
+              data-text="SONY SEPTIAN"
+            >
+              SONY SEPTIAN
+            </h1>
+
+            <h4 class="text-konoha mb-4"><span class="typewriter"></span><span class="cursor">|</span></h4>
+
+            <p
+              class="lead opacity-75 mb-5 mx-auto mx-lg-0"
+              style="max-width: 500px"
+            >
+              "Efficiency through Innovation." Menggabungkan disiplin kode dengan strategi modern untuk membangun sistem digital yang tangguh dan skalabel.
+            </p>
+
+            <div class="d-flex gap-3 btn-group-custom justify-content-center justify-content-lg-start">
+              <a
+                href="#missions"
+                class="btn btn-primary-shinobi"
+              >
+                <span class="icon"><i class="bi bi-crosshair"></i></span>
+                VIEW PROJECTS
+              </a>
+              <a
+                href="#contact"
+                class="btn btn-outline-shinobi"
+              >
+                <span class="icon"><i class="bi bi-envelope"></i></span>
+                SEND MESSAGE
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a
+        href="#missions"
+        class="scroll-down"
+      >
+        <span>SCROLL</span>
+        <i class="bi bi-chevron-double-down"></i>
+      </a>
+    </section>
+
+    <section
+      id="missions"
+      class="py-5 section-bg"
+    >
+      <div
+        class="container"
+        data-aos="fade-up"
+      >
+        <div class="section-header text-center mb-5">
+          <h2 class="fw-bold display-5 mt-2">SELECTED WORKS</h2>
+          <div class="separator-kunai"></div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div
+              class="mission-card"
+              data-tilt
+            >
+              <div class="card-status status-a-rank">S-RANK</div>
+              <div class="card-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <h3>Smart Geo-HRIS</h3>
+              <p class="tech-stack">Geolocation // AI Face // Payroll</p>
+              <p class="desc">Sistem presensi berbasis lokasi dan wajah, terintegrasi dengan modul penggajian otomatis.</p>
+              <div class="card-action">
+                <a
+                  href="https://github.com/shosst17/presensi-penggajian-app"
+                  class="btn-text"
+                  >ACCESS REPO <i class="bi bi-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div
+              class="mission-card"
+              data-tilt
+            >
+              <div class="card-status status-s-rank">A-RANK</div>
+              <div class="card-icon"><i class="bi bi-cup-hot-fill"></i></div>
+              <h3>Ngantriless</h3>
+              <p class="tech-stack">Laravel // Livewire // MySQL</p>
+              <p class="desc">Sistem manajemen antrian kantin modern untuk efisiensi pemesanan real-time.</p>
+              <div class="card-action">
+                <a
+                  href="https://github.com/shosst17/ngantriless-fc"
+                  class="btn-text"
+                  >ACCESS REPO <i class="bi bi-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div
+              class="mission-card"
+              data-tilt
+            >
+              <div class="card-status status-b-rank">B-RANK</div>
+              <div class="card-icon"><i class="bi bi-building-fill"></i></div>
+              <h3>Madrasah Web</h3>
+              <p class="tech-stack">Bootstrap 5 // SEO // Responsive</p>
+              <p class="desc">Landing page profil sekolah yang informatif dan dioptimalkan untuk akses mobile.</p>
+              <div class="card-action">
+                <a
+                  href="https://shosst17.github.io/mdta-landing-page/"
+                  class="btn-text"
+                  >VISIT SITE <i class="bi bi-box-arrow-up-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="armory"
+      class="py-5"
+    >
+      <div
+        class="container"
+        data-aos="fade-up"
+      >
+        <div class="section-header text-center mb-5">
+          <h2 class="fw-bold display-5 mt-2">TECHNICAL EXPERTISE</h2>
+          <div class="separator-kunai"></div>
+        </div>
+
+        <div class="row g-3 justify-content-center">
+          <div class="col-6 col-md-4 col-lg-3">
+            <a
+              href="https://www.credly.com/badges/4096ce93-c496-4b9f-98fa-e430c41f1f5a/public_url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none"
+            >
+              <div class="badge-hex">
+                <img
+                  src="img/badge1.png"
+                  alt="CCNA Switching"
+                />
+                <span>CCNA SWITCHING</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <a
+              href="https://www.credly.com/badges/abcff7eb-1ebe-4e84-b2b6-012fb925107b/public_url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none"
+            >
+              <div class="badge-hex">
+                <img
+                  src="img/badge2.png"
+                  alt="CCNA Network"
+                />
+                <span>CCNA NETWORK</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none"
+            >
+              <div class="badge-hex">
+                <img
+                  src="img/badge3.png"
+                  alt="Java Programming"
+                />
+                <span>JAVA PROG.</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <a
+              href="https://www.credly.com/badges/b4e59c5c-6e21-4c76-acfa-5c7843fa814a/public_url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none"
+            >
+              <div class="badge-hex">
+                <img
+                  src="img/badge4.png"
+                  alt="IT Essentials"
+                />
+                <span>IT ESSENTIALS</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <a
+              href="https://www.credly.com/badges/5b0f1a42-6307-4062-bfa2-19540d783b0c/public_url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none"
+            >
+              <div class="badge-hex">
+                <img
+                  src="img/badge5.png"
+                  alt="CCNA ENSA"
+                />
+                <span>CCNA ENSA</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <a
+              href="https://www.credly.com/badges/3e988dd7-360d-43ef-82d1-ae6810b98ba5/public_url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none"
+            >
+              <div class="badge-hex">
+                <img
+                  src="img/badge6.png"
+                  alt="Ethical Hacker"
+                />
+                <span>ETH. HACKER</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <a
+              href="https://www.credly.com/badges/3e988dd7-360d-43ef-82d1-ae6810b98ba5/public_url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none"
+            >
+              <div class="badge-hex">
+                <img
+                  src="img/badge6.png"
+                  alt="Ethical Hacker"
+                />
+                <span>ETH. HACKER</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <a
+              href="https://www.credly.com/badges/bb8233cf-dd91-46fa-8316-a55441d312b2/public_url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none"
+            >
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="intel"
+      class="py-5 section-bg"
+    >
+      <div
+        class="container"
+        data-aos="fade-up"
+      >
+        <div class="section-header text-center mb-5">
+          <h2 class="fw-bold display-5 mt-2">CERTIFICATIONS</h2>
+          <div class="separator-kunai"></div>
+        </div>
+
+        <div class="scroller-wrapper">
+          <div class="row flex-nowrap overflow-auto pb-4 custom-scrollbar">
+            <div class="col-10 col-md-4">
+              <div
+                class="intel-card"
+                data-bs-toggle="modal"
+                data-bs-target="#certModal"
+                onclick="setModalImage('img/certificate1.jpg')"
+              >
+                <div class="intel-img">
+                  <img
+                    src="img/certificate1.jpg"
+                    alt="Cert"
+                  />
+                </div>
+                <div class="intel-info">
+                  <h5>Web Internship</h5>
+                  <small>PT Solusi Agronusa</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-10 col-md-4">
+              <div
+                class="intel-card"
+                data-bs-toggle="modal"
+                data-bs-target="#certModal"
+                onclick="setModalImage('img/certificate2.jpg')"
+              >
+                <div class="intel-img">
+                  <img
+                    src="img/certificate2.jpg"
+                    alt="Cert"
+                  />
+                </div>
+                <div class="intel-info">
+                  <h5>CCNA Network</h5>
+                  <small>Cisco Academy</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-10 col-md-4">
+              <div
+                class="intel-card"
+                data-bs-toggle="modal"
+                data-bs-target="#certModal"
+                onclick="setModalImage('img/certificate3.jpg')"
+              >
+                <div class="intel-img">
+                  <img
+                    src="img/certificate3.jpg"
+                    alt="Cert"
+                  />
+                </div>
+                <div class="intel-info">
+                  <h5>Java Programming</h5>
+                  <small>Oracle Academy</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-10 col-md-4">
+              <div
+                class="intel-card"
+                data-bs-toggle="modal"
+                data-bs-target="#certModal"
+                onclick="setModalImage('img/certificate4.jpg')"
+              >
+                <div class="intel-img">
+                  <img
+                    src="img/certificate4.jpg"
+                    alt="Cert"
+                  />
+                </div>
+                <div class="intel-info">
+                  <h5>IT Essentials</h5>
+                  <small>Cisco Academy</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-10 col-md-4">
+              <div
+                class="intel-card"
+                data-bs-toggle="modal"
+                data-bs-target="#certModal"
+                onclick="setModalImage('img/certificate5.jpg')"
+              >
+                <div class="intel-img">
+                  <img
+                    src="img/certificate5.jpg"
+                    alt="Cert"
+                  />
+                </div>
+                <div class="intel-info">
+                  <h5>Enterprise Net</h5>
+                  <small>Cisco Academy</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-10 col-md-4">
+              <div
+                class="intel-card"
+                data-bs-toggle="modal"
+                data-bs-target="#certModal"
+                onclick="setModalImage('img/certificate6.jpg')"
+              >
+                <div class="intel-img">
+                  <img
+                    src="img/certificate6.jpg"
+                    alt="Cert"
+                  />
+                </div>
+                <div class="intel-info">
+                  <h5>Cyber Security</h5>
+                  <small>Bootcamp</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-center small text-muted mt-2"><i class="bi bi-arrows-move"></i> Geser untuk melihat scroll lainnya</p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="contact"
+      class="py-5"
+    >
+      <div
+        class="container"
+        data-aos="zoom-in"
+      >
+        <div class="summoning-circle">
+          <div class="text-center position-relative z-2">
+            <h2 class="display-6 fw-bold mb-4">CONTACT ME</h2>
+            <p class="mb-5 opacity-75">
+              Tertarik untuk berkolaborasi atau mendiskusikan potensi proyek IT?<br />
+              Silakan isi formulir di bawah ini.
+            </p>
+
+            <form
+              id="contactForm"
+              class="contact-form mx-auto"
+              style="max-width: 500px"
+            >
+              <div class="input-group-shinobi mb-3">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Full Name (Nama Lengkap)"
+                  required
+                />
+                <span class="corner"></span>
+              </div>
+              <div class="input-group-shinobi mb-3">
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Email Address (Alamat Email)"
+                  required
+                />
+                <span class="corner"></span>
+              </div>
+              <div class="input-group-shinobi mb-4">
+                <textarea
+                  class="form-control"
+                  rows="4"
+                  placeholder="Message (Pesan)"
+                  required
+                ></textarea>
+                <span class="corner"></span>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary-shinobi w-100"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center py-4 footer-shinobi">
+      <div class="container">
+        <div class="social-links mb-3">
+          <a href="mailto:sonyseptian1711@gmail.com"><i class="bi bi-envelope-fill"></i></a>
+          <a
+            href="https://linkedin.com/in/sony-septian"
+            target="_blank"
+            ><i class="bi bi-linkedin"></i
+          ></a>
+          <a
+            href="https://github.com/shosst17"
+            target="_blank"
+            ><i class="bi bi-github"></i
+          ></a>
+          <a
+            href="https://instagram.com/septians_17"
+            target="_blank"
+            ><i class="bi bi-instagram"></i
+          ></a>
+        </div>
+        <small class="opacity-50">DESIGNED BY SONY SEPTIAN</small>
+      </div>
+    </footer>
+
+    <div
+      class="modal fade"
+      id="certModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-transparent border-0">
+          <div class="modal-body p-0 position-relative text-center">
+            <button
+              type="button"
+              class="btn-close-custom"
+              data-bs-dismiss="modal"
+            ></button>
+            <img
+              id="modalImg"
+              src=""
+              class="img-fluid border-tech"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
